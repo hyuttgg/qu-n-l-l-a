@@ -21,7 +21,7 @@ RUN cd frontend && npm install && npm run build
 RUN cd backend && npm install && npm run build
 
 # Install Python AI Service dependencies
-RUN cd ai-service && pip3 install opencv-python-headless numpy python-socketio[client] requests
+RUN cd ai-service && pip3 install --break-system-packages opencv-python-headless numpy "python-socketio[client]" requests
 
 # Expose Render Default Port
 EXPOSE 5000
