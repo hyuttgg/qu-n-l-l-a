@@ -1,0 +1,48 @@
+# Secret & Environment Variables (NEVER push to Git!)
+.env
+.env.local
+.env.development
+.env.production
+.env.*
+*.env
+backend/.env
+frontend/.env
+ai-service/.env
+
+# Security SSL Certificates & Keys
+*.pem
+key.pem
+cert.pem
+
+# Dependency Directories
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Build Output Directories
+dist/
+backend/dist/
+frontend/dist/
+
+# Python Cache & Virtual Environments
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+ENV/
+
+# System Logs & Media Artifacts
+logs/
+*.log
+fire_events.log
+.system_generated/
+.tempmediaStorage/
+fireguard_qr.png
+
+# IDE & OS Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
