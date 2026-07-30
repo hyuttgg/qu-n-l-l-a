@@ -1,5 +1,5 @@
-# Multistage Dockerfile for Render.com Cloud Deployment
-FROM node:20-bullseye
+# Multistage Dockerfile for Render.com Cloud Deployment (Debian 12 Bookworm for GLIBC 2.36)
+FROM node:20-bookworm
 
 # Install Python 3 & OpenCV System Dependencies
 RUN apt-get update && apt-get install -y \
