@@ -59,11 +59,13 @@ export const DeviceManagerView: React.FC<DeviceManagerViewProps> = ({
 
   const getQRTargetUrl = () => {
     if (!qrData) return '';
-    if (qrFormat === 'https') {
-      return qrData.connectUrl || `https://${qrData.serverIp}:${qrData.httpsPort || 5001}/connect?session=${qrData.sessionId}&bt=${qrData.bluetoothId}`;
-    }
-    if (qrFormat === 'http') {
-      return qrData.httpUrl || `http://${qrData.serverIp}:${qrData.port || 5000}/connect?session=${qrData.sessionId}&bt=${qrData.bluetoothId}`;
+    // Use the current browser origin (works on both localhost and Render.com)
+    const baseOrigin = window.location.origin;
+    const sessionParam = qrData.sessionId || 'live';
+    const btParam = qrData.bluetoothId || 'BT-FIRE-0000';
+
+    if (qrFormat === 'https' || qrFormat === 'http') {
+      return `${baseOrigin}/connect?session=${sessionParam}&bt=${btParam}`;
     }
     return JSON.stringify(qrData);
   };

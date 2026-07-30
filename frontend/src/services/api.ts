@@ -1,6 +1,11 @@
 import { io, Socket } from 'socket.io-client';
 
-const API_BASE_URL = 'http://localhost:5000';
+// In production (Render), frontend is served from the same origin as backend.
+// In local dev, backend runs on localhost:5000.
+const API_BASE_URL =
+  window.location.hostname === 'localhost'
+    ? 'http://localhost:5000'
+    : window.location.origin;
 
 export const socket: Socket = io(API_BASE_URL, {
   autoConnect: true,
