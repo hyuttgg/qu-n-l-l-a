@@ -34,7 +34,9 @@ venv/
 ENV/
 
 # System Logs & Media Artifacts
-logs/
+/logs/
+ai-service/logs/
+!frontend/src/components/logs/
 *.log
 fire_events.log
 .system_generated/
